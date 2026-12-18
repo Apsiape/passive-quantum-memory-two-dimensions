@@ -1,0 +1,31 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \foreach \x/\c/\i in {0/sea/0,4.95/rust/1}{
+   \begin{scope}[xshift=\x cm]
+    \node[font=\small\bfseries,text=\c] at (2.1,3.07) {Retain $V_{\i}$};
+    \fill[black!4] (0,0) rectangle (4.2,2.6);
+    \foreach \b in {0,1,2}{
+      \pgfmathsetmacro{\st}{1.4*\b+.70*\i}
+      \fill[\c!20] (\st,0) rectangle ({\st+.70},2.6);
+      \fill[\c!85] ({\st+.13},0) rectangle ({\st+.57},2.6);
+    }
+    \foreach \j in {1,2,...,5}{\draw[black!35,thin] ({.70*\j},0)--({.70*\j},2.6);}
+    \draw[black!55] (0,0) rectangle (4.2,2.6);
+    \node at (2.1,-.41) {Remove $U_{\i}$};
+   \end{scope}
+ }
+ \begin{scope}[xshift=10.15cm]
+   \node[font=\small\bfseries] at (1.95,3.07) {One strip and its collar};
+   \fill[black!9] (.16,0) rectangle (3.74,2.6);
+   \fill[blue!14] (.89,0) rectangle (3.01,2.6);
+   \foreach \j in {0,...,5}{
+     \foreach \x in {.52,3.38}{\draw[black!70,fill=white] (\x,{.22+.43*\j}) circle (.064);}
+     \foreach \x in {1.21,1.70,2.20,2.69}{\fill[blue!48!black] (\x,{.22+.43*\j}) circle (.068);}
+   }
+   \draw[densely dashed,thick] (0,1.295)--(3.9,1.295);
+   \node at (1.95,-.41) {Cut across all spins};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two choices on the same sheet. Solid cores carry the two approximations. After projection onto the energy blocks their supports can expand into the pale margins, remaining disjoint. At right the commutator estimate charges only filled sites. The open sites interact along the full length of the strip.}\label{picture}
+\end{figure}

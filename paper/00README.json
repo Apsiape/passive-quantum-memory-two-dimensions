@@ -1,0 +1,100 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/angle_ratios.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/angle_test.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/center_test.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/compression_test.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/dense.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/entropy_test.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/exact.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/angle_ratios.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/angle_test.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/center_test.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/compression_test.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/dense.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/entropy_test.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/exact.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/physical.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/spectral.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/physical.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/spectral.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/verify.py",
+      "usage": "ignore"
+    }
+  ]
+}

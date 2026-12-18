@@ -1,0 +1,45 @@
+\section{What earlier bounds control}\label{prior}
+
+A bound on the energy of a logical operation leaves open how often it occurs. Even a bound on the number of slowly relaxing modes leaves open what they remember. Table~\ref{landscape} separates these issues.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}@{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.31\linewidth}@{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.34\linewidth}@{}}
+\toprule
+Setting & Quantity controlled & Consequence for a qubit\\
+\midrule
+2D stabilizer codes \cite{bt} and projectors with local topological order \cite{lcp}
+& Energy along a damaging process & The barrier alone gives no thermal crossing rate.\\[3pt]
+General commuting interactions on a torus \cite{separator}
+& Number of qubits recoverable after a long time & In two dimensions the bound still permits one qubit at $t=e^{\sqrt L}$.\\[3pt]
+Periodic Pauli checks and finite-group gauge models \cite{pauli,free}
+& Lifetime in terms of preparation cost & A thermal write gives bounded time in the classes covered.\\[3pt]
+Model \eqref{model}--\eqref{bath}, Theorems~\ref{life} and~\ref{classical}
+& Distance to a channel that measures once & The time bound holds for every choice of logical qubit, even with slow classical modes.\\
+\bottomrule
+\end{tabular}
+\caption{Different tests of stability. The time comparisons use the respective bath assumptions and a fixed fidelity requirement.}\label{landscape}
+\end{table}
+
+\paragraph{Logical operators and barriers.}
+Bravyi and Terhal \cite[Theorems~2 and~$2^*$]{bt} bound the barrier for low-dimensional local stabilizer Hamiltonians, including the effect of unused logical qubits. Kay and Colbeck \cite{kc} study low-energy errors for stabilizer codes. Haah and Preskill \cite[Lemma~13]{hp} find a strip logical of bounded Schmidt rank across cuts for nontrivial two-dimensional commuting projector codes. Landon-Cardinal and Poulin \cite[Definition~1, Propositions~2--3]{lcp} give a bounded-energy process for frustration-free commuting projectors with local topological order. The number and probability of paths also matter for the time required to damage a memory \cite[Secs.~III--IV]{brown}. Brown, Al-Shimary and Pachos \cite{bas} study finite-size enhancement from entropic barriers.
+
+One simple distinction concerns the choice of logical subsystem. Adjoining a decoupled spin to a proposed memory gives it a zero-cost logical operation on the new spin. A writer is free to ignore that spin. A statement about the existence of one vulnerable logical operator alone would miss this choice.
+
+\paragraph{Mixing and the role of the model.}
+Alicki, Fannes and Horodecki \cite{afh} bound thermalization for Kitaev's two-dimensional model \cite{kitaev}. Temme \cite[Theorem~15]{temme} uses a generalized Pauli barrier to control mixing. K\'om\'ar, Landon-Cardinal and Temme \cite[Theorems~6--7 and Sec.~III.D]{klt} bound the generalized barrier and path lengths for $\mathbb Z_d$ doubles. Lucia, P\'erez-Garc\'ia and P\'erez-Hern\'andez \cite{lucia} prove a uniform Davies gap for finite-group doubles, including non-Abelian groups. Stengele et al.\ treat entropy decay for CSS codes under spatial mixing hypotheses \cite{css} and for Abelian doubles \cite{doubles}. A full mixing estimate also controls populations.
+
+Kastoryano and Brand\~ao \cite[Secs.~VI--VIII, Proposition~29]{kb} relate clustering to Gibbs sampler gaps and obtain one-dimensional and high-temperature results. Bardet et al.\ \cite{rapid,entropy} prove rapid Davies thermalization for translation-invariant commuting chains. Kochanowski, Alhambra, Capel and Rouz\'e \cite[Theorems~5.3 and~5.7, Corollary~5.4]{kacr} give a uniform modified logarithmic Sobolev bound in one dimension and results in two dimensions under additional hypotheses. Bergamaschi and Chen \cite{bc} and Capel, P\'erez-Garc\'ia and Scandi \cite{cps} treat specified samplers for noncommuting chains. Yin and Khemani \cite{yk} obtain a Glauber gap along a path to a product state under strong correlation decay.
+
+\paragraph{Preparation and dynamics.}
+Hastings \cite[Eq.~(2) and pp.~2--4]{hastings} obtains thermal circuit triviality for planar commuting projectors, allowing a classical input. Hwang and Jiang \cite[Theorems~18 and~39]{hj} reduce Gibbs preparation to classical sampling for four-local qubit plaquette models with no classical qubits and a nonempty boundary, or with classical qubits under their uniform correctability assumption. Aharonov, Kenneth and Vigdorovich \cite[Theorems~1--2]{akv} study complexity and ground-state preparation on quasi-Euclidean surface complexes. Chen and Rouz\'e \cite{cr} establish a local Markov property of Gibbs states. Ma, Khemani and Sang \cite[Theorems~1--3]{mks} give a circuit criterion for thermal phases and a sufficient condition for memory under frustration-free dynamics. A preparation circuit for $\gamma$ leaves open what happens under a specified bath to the correlations of an arbitrary extension of $\gamma$.
+
+Alicki and Horodecki \cite[Sec.~IV]{ah} argue against equilibrium quantum storage using complete passivity and the limiting state space. Our question concerns a finite system and readers that may change with size. Hanson, Rouz\'e and Stilck Fran\c ca \cite{hrs} study eventual exact entanglement breaking and characteristic times. Here the error in a channel approximation is bounded at each time by the entropy dissipated on the input.
+
+\paragraph{Three direct precedents.}
+The angle in Section~\ref{strip} and the static estimate for a fully tested chain come from Lucia, P\'erez-Garc\'ia and P\'erez-Hern\'andez \cite[Corollary~19 and Theorem~38]{angle}. The additional estimate we need permits an interacting untested factor in every slice. The separator bound of Douglas and Mghirbi \cite[Theorem~C]{separator} uses weighted projections and recursive cuts for general commuting terms. For $d\ge2$ and $\log(t+2)\ge c\log(N+2)$ it bounds the number of qubits recoverable at fidelity $2/3$ by $O(N/(\log(t+2))^{1/(d-1)})$. This count still permits a qubit at the time in Table~\ref{landscape}.
+
+Douglas and Mghirbi \cite[Theorem~A]{pauli} obtain the constant and volume bounds for fixed commuting Pauli checks and their translates through dimension three. Their free-energy bound \cite[Theorems~A, D and E]{free} also treats finite-group gauge models and specified couplings to Pauli checks. We use their preparation cost, entropy production with a reference and absorption of the remaining evolution into the reader. The static argument here replaces the restrictions on the common checks by planar geometry.
+
+Theorem~\ref{life} combines arbitrary commuting terms in the plane with a bound for a single recoverable qubit, even if many classical records survive.

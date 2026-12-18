@@ -1,0 +1,89 @@
+\section{Removing a strip with a quantum boundary}\label{strip}
+
+Keep the open chain of Section~\ref{bisect}, where the extreme slice indices of each commuting term differ by at most $r$, and set $W=e^{-\beta H}$, possibly tensored with an independent spectator weight. Write $U_I$ for the tested sites of an interval $I$. Even in the interior of $I$, the same untested spins may be used by both operators in an inner product.
+
+\begin{lem}[Uniform strip estimate]\label{stripbound}
+For any choice of tested sites, any interval $I$ and any joint operator $Z$,
+\begin{equation}\label{stripineq}
+ d_W(U_I,Z)^2\le A_*\sum_{x\in U_I}c_{W,x}(Z),\qquad
+ \log A_*\le C_r(1+\beta b_*)^2+C_r\beta zJm_* .
+\end{equation}
+Here $C_r$ depends only on $r$. The same constant works for intervals strictly inside the chain, with the original weight on the whole chain.
+\end{lem}
+
+\subsection{The angle to be bounded}
+
+Cover $I=[p,q]$ by $I_1=[p,v]$ and $I_2=[u,q]$ with overlap of length $h=v-u+1\ge1$. Put $\cK=\cK_{U_I}$ and consider
+\begin{equation}\label{ranges}
+ X\in\cK_{U_{I_1}}\ominus_W\cK,\qquad
+ Y\in\cK_{U_{I_2}}\ominus_W\cK .
+\end{equation}
+The subscript indicates the orthogonal complement in the original weight. Thus among tested sites in $I$, $X$ can use only those to the right of $v$, and $Y$ only those to the left of $u$. Both can use every untested site, everything outside $I$ and the reference. For \eqref{stripineq} and the angle bound it suffices that $b_*$ bound the norm of the sum crossing each cut. We will show, for $\eta=e^{-2\beta b_*}$,
+\begin{equation}\label{angle}
+ |\langle X,Y\rangle_W|\le\theta_h\|X\|_W\|Y\|_W,\qquad
+ \theta_h=(1-\eta)^{\lceil h/r\rceil/2}\le e^{-\eta h/(2r)} .
+\end{equation}
+
+This is the angle of Lucia, P\'erez-Garc\'ia and P\'erez-Hern\'andez \cite[Eqs.~(7)--(8), Theorem~18 and Corollary~19]{angle}. Under $Z\mapsto ZW^{1/2}$ one obtains their subspaces in Hilbert--Schmidt coordinates. In their notation $\Delta_\sigma(A:C\mid D)$, normalize $W$ to $\sigma$, take $A,C$ to be the tested parts exclusive to the left and right intervals, $B$ the tested overlap and $D$ everything else. Their Theorem~36 treats four consecutive intervals with $D$ empty or one separating interval. Here $D$ can run alongside $B$ for its entire length. Grouping each slice into a fully tested site would introduce precisely the extra commutators we must avoid.
+
+\subsection{Transporting a residual across the overlap}\label{transport}
+
+If either centered space in \eqref{ranges} vanishes, \eqref{angle} is immediate. Otherwise start with $k=u-1$. At the start of a step, $Y$ is orthogonal to $\cK$ in $W$ and uses tested sites of $I$ only through $k$. Keep $X$ fixed. Cut the \emph{whole open chain} after slice $k$, including all untested spins, by deleting the crossing terms in \eqref{cut} with $b=b_*$. In the cut weight define
+\begin{equation}\label{move}
+ D=Y-P_{\cK}^{W_0}Y,\qquad Y'=Y-DF .
+\end{equation}
+Here and below $P_{\cK}^{W_0}$ denotes orthogonal projection onto $\cK$ in the indicated weight. The multiplication by $F$ returns an inner product to the original weight.
+
+To see why this works, let $P_{\rm l}$ and $P_{\rm r}$ in $W_0$ project onto the spaces avoiding the tested sites of $I$ on the left and right of this cut, respectively. The cut weight is a product. Each projection acts on one tensor factor of the operator Hilbert space, so
+\[
+ P_{\rm l}P_{\rm r}=P_{\rm r}P_{\rm l}=P_{\cK}^{W_0},\qquad
+ P_{\rm r}Y=Y,\qquad P_{\rm l}X=X\quad(k\le v).
+\]
+It follows that $D=(1-P_{\rm l})Y$ is orthogonal in $W_0$ to $X$ and to $\cK$. In particular this uses no factorization of $X$ or $Y$ and no constraint on how they act on the shared boundary.
+
+By \eqref{ordering}, $Y'\perp_W\cK$ and $\langle X,Y'\rangle_W=\langle X,Y\rangle_W$. Furthermore $\langle Y,DF\rangle_W=\|D\|_{W_0}^2$. Since $0<F\le I$ commutes with $W$, we have $FWF\le FW$, so that $\|DF\|_W^2\le\|D\|_{W_0}^2$. Consequently
+\begin{align}
+ \|Y'\|_W^2
+ &=\|Y\|_W^2-2\|D\|_{W_0}^2+\|DF\|_W^2 \notag\\
+ &\le\|Y\|_W^2-\|D\|_{W_0}^2
+ \le (1-\eta)\|Y\|_W^2 .\label{shrink}
+\end{align}
+The last step uses the same linear space in both norms,
+\[
+ \|D\|_{W_0}^2=\inf_{V\in\cK}\|Y-V\|_{W_0}^2
+ \ge\eta\inf_{V\in\cK}\|Y-V\|_W^2=\eta\|Y\|_W^2.
+\]
+The minimizing projections need not agree.
+
+The projected part of $Y$ avoids all tested sites of $I$, and $F$ acts only on the crossing terms. Thus $Y'$ can use tested sites at most through $k+r$ in $I$. Replace $Y$ by $Y'$, advance $k$ by $r$ and use a fresh cut of the original chain. The last of $\lceil h/r\rceil$ steps begins at $u-1+(\lceil h/r\rceil-1)r<v$. At each step the same cross term survives. Cauchy--Schwarz after the last contraction proves \eqref{angle}. For nonzero centered spaces we have $p<u$ and $v<q$, so a cut at $k=v$ is also allowed if reached. Using $b_k=\|G_k\|$ for the sum $G_k$ of terms crossing after $k$, we can replace $\theta_h$ by
+\[
+ \prod_{\substack{k=u-1,u-1+r,\ldots\\ k\le v}}
+ (1-e^{-2\beta b_k})^{1/2}.
+\]
+
+\subsection{Averaging the overlaps}
+
+We use the overlapping decompositions of Kastoryano and Lucia \cite[Lemma~14 and Theorem~15]{kl} in the projection form of \cite[Theorem~2.3]{lucia} and \cite[Lemma~15 and Theorem~25]{angle}. Write $d(I)=d_W(U_I,Z)$. On $\cK^\perp$ in weight $W$ the projections onto the two centered ranges of \eqref{ranges} have sum at most $(1+\theta_h)I_{\rm op}$, where $I_{\rm op}$ denotes the identity on the operator space. Indeed the map $(X,Y)\mapsto X+Y$ from their Hilbert direct sum has squared norm at most $1+\theta_h$ by \eqref{angle}. Its product with its adjoint is the sum of the projections. Subtract that sum from $2I_{\rm op}$ and apply the resulting quadratic form to $Z-P_\cK^W Z$. This yields
+\begin{equation}\label{overlap}
+ (1-\theta_h)d(I)^2\le d(I_1)^2+d(I_2)^2 .
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{stripbound}]
+Let $a_n$ denote the least uniform constant at least one in the squared-distance inequality for intervals of length $n$, keeping the same local, slice and cut bounds. It is finite by Lemma~\ref{small}. For $n<144$ that lemma gives $\log a_n\le286\beta zJm_*$. Otherwise take $h=\lfloor\sqrt n\rfloor$ and pack disjoint overlaps of length $h$ in positions $\lfloor n/4\rfloor+1$ through $\lfloor3n/4\rfloor$. There are at least
+\[
+ s=\left\lfloor\frac{\lfloor3n/4\rfloor-\lfloor n/4\rfloor}{h}\right\rfloor
+ \ge\sqrt n/4
+\]
+such choices. For each overlap the two children have length at most $\lceil3n/4\rceil\le4n/5$. Average \eqref{overlap} over the choices. Each tested site is counted at most $s+1$ times across the $s$ covers. With $\alpha=\eta/(4r)$ this gives
+\begin{equation}\label{recursion}
+ a_n\le\frac{1+4/\sqrt n}{1-\exp(-\alpha\sqrt n)}
+ \max_{j\le4n/5}a_j .
+\end{equation}
+All the smaller distances use the same weight on the entire chain.
+
+Along a branch of this recursion, the lengths decrease by a factor at most $4/5$. Read backwards, the sum of $4/\sqrt n$ is bounded by a geometric series. For lengths at least $\alpha^{-2}$ the logarithmic denominator losses sum to at most
+\[
+ \sum_{j\ge0}-\log\!\left(1-e^{-(5/4)^{j/2}}\right)<\infty .
+\]
+Below $\alpha^{-2}$ there are $O(1+\log(1/\alpha))$ steps. Each costs at most $\log(2/\alpha)$ in the logarithm, by $1-e^{-x}\ge x/2$ for $0\le x\le1$. Since $\log(1/\alpha)=2\beta b_*+\log(4r)$, including the initial lengths proves \eqref{stripineq}.
+\end{proof}

@@ -1,0 +1,66 @@
+\section{Two families of strips and one classical algebra}\label{center}
+
+We now use the geometry of the plane. With $\tau=\gamma\otimes I_R/K$, the goal is a rank-one material dephasing $\Delta$ such that for \emph{every} joint operator
+\begin{equation}\label{static}
+ \boxed{\ \|Z-\Delta Z\|_\tau^2\le C_{\rm s}\cC_\tau(Z),\qquad
+ C_{\rm s}\le \exp[C(1+\beta J)^2].\ }
+\end{equation}
+The constant $C$ may increase from line to line and depends only on the local bounds $d_0,r,z$. This estimate controls coherences. It puts no constraint on how quickly the diagonal entries relax.
+
+\subsection{The two coverings}
+
+Put $w=4r+2$. If the horizontal length $L$ is at least $2w$, set $m=2\lfloor L/(2w)\rfloor$ and partition that axis at $\lfloor iL/m\rfloor$ for $0\le i\le m$. The intervals have lengths between $w$ and $2w$ since $w\le L/m<2w$. Color them alternately $0$ and $1$. The even number works on a circle as well. Remove $r$ columns at each end of each interval to get its core. Let $V_i$ be all cores of color $i$ extended vertically, and $U_i=A\setminus V_i$.
+
+Write $V^{+r}$ for the sites at distance at most $r$ from $V$. The two sets $V_0^{+r},V_1^{+r}$ are disjoint, since dilation restores precisely the original intervals. For either $i$, $U_i$ consists of vertical strips of width at most $2w+2r$, including any end strips on an open axis. The cores separating those strips have width at least $w-2r=2r+2$, so the $r$-thickenings of different strips in that family are disjoint. The construction also works when there are just two intervals.
+
+For one color at a time, apply the exterior isometry of Section~\ref{weighted} to the entire union $U_i$. Every remaining term belongs to a single thickened strip. The new weight is a product over these thickenings and the remaining factors. Use \eqref{product} \emph{before} estimating any strip. Thus every term in the sum of distances can be studied separately, with all other blocks as spectators. The isometry preserves each tested commutator cost in the corresponding weight.
+
+Each horizontal slice of a thickened strip has at most $m_*=2w+4r$ sites. Only the sites of the original strip are tested. On an open vertical axis every transverse cut meets crossing terms of summed norms at most $b_*=rm_*zJ$, by counting the preceding $r$ slices. To open a periodic axis of length greater than $2r+1$, delete every term whose extreme vertical coordinates in the opened order differ by more than $r$. The two extremes have cyclic distance at most $r$, so each such term touches the first $r$ slices. Their summed norms are also at most $rm_*zJ$. Use \eqref{ordering} once for this strip. On a shorter axis apply Lemma~\ref{small} directly to at most $(2r+1)m_*$ sites.
+
+By Lemma~\ref{stripbound} and the product estimate we obtain, for both colors,
+\begin{equation}\label{bands}
+ d_\tau(U_i,Z)^2\le A_\beta\sum_{x\in U_i}c_{\tau,x}(Z),\qquad
+ A_\beta\le\exp[C(1+\beta J)^2].
+\end{equation}
+The cost of opening a periodic axis enters the constant for each summand. It never multiplies across strips. If $L<2w$, set $V_0=V_1=\varnothing$ and use the whole material as a single strip with every site tested. This gives \eqref{bands} with $U_i=A$, hence the stronger approximation by $I_A\otimes\cB(R)$. A line or ring has the same conclusion.
+
+\subsection{Restoring commutation with the energy terms}
+
+Let $\pin_a Z=\sum_j E_{aj}ZE_{aj}$, where $E_{aj}$ are the spectral projections of $h_a$. All these projections commute with each other and with $\tau$. Thus the pinchings $\pin_a$ are commuting orthogonal projections in the weighted norm. Their product $\pin$ projects onto the commutant of all terms. Each range contains $\cK_{S_a}$. For $v_0=(2r+1)^2$, Lemma~\ref{small} and the incidence bound imply
+\begin{equation}\label{pinch}
+ \|Z-\pin Z\|_\tau^2
+ \le\sum_a d_\tau(S_a,Z)^2
+ \le z e^{2\beta zJv_0}\cC_\tau(Z).
+\end{equation}
+If $Y$ is supported on $V$ and the reference, apply the pinchings missing $V$ first. They fix $Y$. Every remaining pinching is supported on $V^{+r}$, so $\pin Y$ has material support there. Commutativity prevents repeated enlargement.
+
+Let $\cA_i$ be the material $*$-algebra of operators supported on $V_i^{+r}$ commuting with every $h_a$, and $\cD_i=\cA_i\otimes\cB(R)$. For a best approximant $Y_i\in\cK_{U_i}$, we have $\pin Y_i\in\cD_i$. The two summands in $Z-\pin Y_i=(Z-\pin Z)+\pin(Z-Y_i)$ are orthogonal. Hence
+\begin{equation}\label{two}
+ \dist_\tau(Z,\cD_i)^2\le \|Z-\pin Z\|_\tau^2+d_\tau(U_i,Z)^2 .
+\end{equation}
+
+\subsection{Projecting onto the center}
+
+The material algebras commute by disjoint support and both commute with $\gamma$. Their extensions can act on the same reference and need not commute. The next step keeps that distinction explicit.
+
+\begin{prop}[Common classical approximation]\label{centerprop}
+Write $\cB_{\rm c}=\cen(\cA_0)\otimes\cB(R)$, where $\cen$ denotes the center. Then
+\begin{equation}\label{centerineq}
+ \dist_\tau(Z,\cB_{\rm c})^2
+ \le\dist_\tau(Z,\cD_0)^2+\dist_\tau(Z,\cD_1)^2
+ \le C_{\rm s}\cC_\tau(Z).
+\end{equation}
+\end{prop}
+\begin{proof}
+Let $Q$ be the weighted projection onto $\cD_0$. Conjugation by $U\otimes I_R$ for any unitary $U\in\cA_0$ is an isometry because $U$ commutes with $\gamma$. It carries $\cD_0$ onto itself and therefore commutes with $Q$. Every element of $\cD_1$ is fixed by these conjugations. Each material matrix coefficient of its projection belongs to $\cA_0$ and commutes with every unitary there, so $Q\cD_1\subseteq\cB_{\rm c}$.
+
+For $Z_1$ a best approximant in $\cD_1$ this gives
+\[
+ \dist_\tau(Z,\cB_{\rm c})^2
+ =\|Z-QZ\|_\tau^2+\dist_\tau(QZ,\cB_{\rm c})^2
+ \le\|Z-QZ\|_\tau^2+\|Q(Z-Z_1)\|_\tau^2 .
+\]
+Contractivity gives the first inequality. For the second, \eqref{bands}--\eqref{two} allow $C_{\rm s}=2(z e^{2\beta zJv_0}+A_\beta)$.
+\end{proof}
+
+Choose a joint material eigenbasis of the center and all $h_a$, refining any degeneracies. For its rank-one material projections $E_j$, the dephasing $\Delta Z=\sum_j E_j Z E_j$ preserves $\gamma$ and is a weighted orthogonal projection whose range contains $\cB_{\rm c}$. This proves \eqref{static}. For $L<2w$ both material algebras are scalar. Neither the reference nor the choice of message enters the selection of the basis.

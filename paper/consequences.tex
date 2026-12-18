@@ -1,0 +1,76 @@
+\section{Registers, chains and the dimension threshold}\label{consequences}
+
+\subsection{A fixed Bell excess for any register}
+
+The diamond estimate for a thermal write depends on the register dimension. For the weaker task of preserving a fixed excess above the separable Bell score, that dependence can be removed.
+
+\begin{prop}[Register reduction]\label{reduction}
+Put $D_A=\D{\rho_{A,0}}{\gamma}$. For any integer $k\ge2$, any register size $K$ and $t>0$,
+\begin{equation}\label{compression}
+ F_K(t)-1/K\le 3/k+\sqrt{C_\beta(D_A+4\log k)/t}.
+\end{equation}
+Consequently, for $\delta>0$, $F_K(t)\ge1/K+\delta$ implies
+$t\le4C_\beta\delta^{-2}[D_A+4\log\lceil6/\delta\rceil]$.
+\end{prop}
+\begin{proof}
+For $K<k^2$ use \eqref{budget}. Otherwise write $\mathbb C^K=(\mathbb C^k\otimes\mathbb C^m)\oplus\mathbb C^b$ with $m=\lfloor K/k\rfloor$ and $0\le b<k$. With probability $p=km/K$ put a $k$-level input in the large block, appending $I_m/m$. With the remaining probability $\eps=b/K\le1/k$ prepare $I_b/b$ on the small block, omitting a zero branch. This maps $I_k/k$ to $I_K/K$. Use the original write, evolution and read. Measure the output block, trace out the $m$ factor in the large block and return a fixed state in the other case. The new experiment has the same $D_A$.
+
+Let $\zeta$ be the original decoded joint state, and let $F_k$ be the new score. Projecting the original reference onto the large block has probability $p$. Conditional on this outcome, the input Bell vector factors into the $k$ and $m$ pairs. Ignoring the $m$ reference gives the appended maximally mixed factor. On the large output block the test of the $k$ pair alone dominates the test of both pairs. Including the probability $p$ therefore gives
+$F_k\ge\langle\Phi_{km}|\zeta|\Phi_{km}\rangle$ for the normalized vector embedded in the large block on both sides.
+
+When $b=0$ we already have $F_K\le F_k$. For $b>0$ write $|\Phi_K\rangle=\sqrt p\,|\Phi_{km}\rangle+\sqrt\eps\,|\Phi_b\rangle$ in the two blocks. The squared norm of $\sqrt\zeta\,|\Phi_b\rangle$ is at most the reference weight $\eps$ of its block. The triangle inequality gives $\sqrt{F_K}\le\sqrt{F_k}+\eps$, hence $F_K\le F_k+2\eps$ since both square roots are at most one. In either case use $1/k+2\eps\le3/k$ and \eqref{budget} for $F_k$. Choose $k=\lceil6/\delta\rceil$ for the time bound.
+\end{proof}
+
+\subsection{Measuring fewer observables}
+
+The center in \eqref{centerineq} already suffices. For its minimal material projections $P_j$, define
+\begin{equation}\label{conditional}
+ \mathcal M(\sigma)=\sum_j\tr(P_j\sigma)
+ \frac{\gamma P_j}{\tr(\gamma P_j)} .
+\end{equation}
+This measures the central label on $V_0^{+r}$ (a single outcome if $V_0$ is empty) and prepares the conditional thermal state on the whole material. One may insert $\mathcal M$ instead of $\Delta$ in \eqref{comparison}.
+
+To prove this, let $Z_{\rm c}=\sum_jP_j\otimes B_j$ be the best approximant in \eqref{centerineq} to $Z=\sqrt\rho\,\tau^{-1/2}$. Then $Y=Z_{\rm c}\tau^{1/2}$ has $\|Y\|_2\le1$ and $\|\sqrt\rho-Y\|_2^2\le C_0\cP(u)$. Its adjoint product
+\[
+ Y^\dagger Y=\sum_j\gamma P_j\otimes B_j^\dagger B_j/K
+\]
+is fixed by $\mathcal M\otimes\id$. Apply \eqref{adjoint} and compare both $\rho$ and $\mathcal M(\rho)$ to this operator as in \eqref{dephased}. This proves the claim, without an efficiency assumption on the measurement.
+
+\subsection{The known one-dimensional obstruction}\label{chain}
+
+Kastoryano and Brand\~ao \cite[Proposition~29]{kb} proved the uniform one-dimensional Davies and heat-bath gap result. For example, for the reversible dissipative part and a thermal Bell write the elementary bound $\rho_0\le K\,\rho_{A,0}\otimes I_R=K^2\tau$ gives a size-independent initial squared distance at fixed $K$. To see the operator bound, pinch the reference in any basis. The pinching inequality costs $K$ by Cauchy--Schwarz on the $K$ components, and every diagonal block is bounded by their sum $\rho_{A,0}$. Thus
+\[
+ \|(\rho_0-\tau)\tau^{-1/2}\|_2^2
+ =\tr(\rho_0^2\tau^{-1})-1\le K^2-1 .
+\]
+Indeed $\tau^{-1/2}\rho_0\tau^{-1/2}\le K^2 I$ implies $\sqrt{\rho_0}\tau^{-1}\sqrt{\rho_0}\le K^2 I$ by equality of spectra. Trace against $\rho_0$. For the Davies dissipator the adjoint on observables is self-adjoint for $\langle\cdot,\cdot\rangle_\gamma$ by frequency pairing. Equivalently the state evolution on $Z\tau$ acts on $Z$ by that adjoint with a spectator. The fixed part vanishes for $Z=(\rho_0-\tau)\tau^{-1}$ since $\tr_A(\rho_0-\tau)=0$. The gap therefore gives exponential decay of this norm, which dominates trace distance by Cauchy--Schwarz. The gap in \cite[Theorem~38]{angle} controls the full-chain squared distance by a constant times the sum of single-site squared distances under $Z\mapsto Z\gamma^{1/2}$. Lemma~\ref{small} bounds this sum by the commutator cost up to a local factor. Tensoring with the reference preserves the inequality.
+
+Here is the entropy form as a by-product of the strip proof, including the remainder in \eqref{bath}. With every site tested, the concluding case of \eqref{bands} approximates by $I_A\otimes\cB(R)$. There is a single projection $P_1=I_A$ in \eqref{conditional}. Replacement $\mathcal G(\sigma)=\gamma\tr\sigma$ obeys $T_{t-u}\mathcal G T_u=\mathcal G$, so for every joint input
+\begin{equation}\label{oned}
+ \|\rho_t-\gamma\otimes\rho_R\|_1^2\le C_\beta(D_0-D_t)/t\qquad(t>0).
+\end{equation}
+In the Bell experiment $\rho_R=I_R/K$, so after any decoder the replacement has score exactly $1/K^2$. Thus \eqref{budget} holds with $1/K^2$ in place of $1/K$.
+
+The budget matters even if the material is thermal. Take $N$ qubits with $H=0$, $\kappa=1$ and no remainder. Dephase each half-pair on the material in the computational basis. The result records $N$ independent uniform classical bits perfectly correlated with their references. For normalized Pauli directions the adjoint generator sends a single-site $Z$ Pauli to $-2Z$. Each bit agrees with its reference at time $t$ with probability $(1+e^{-2t})/2$, compared with $1/2$ after replacement. At any fixed finite time the empirical fraction of agreements distinguishes these product experiments with error tending to zero. Their trace-norm distance tends to two. Here the initial mutual information is $N\log 2$.
+
+\subsection{Thin films and three large dimensions}\label{dimension}
+
+For a three-dimensional film of thickness $s\ge1$ under the same local bounds and bath retain the individual spins as sites and extend the strips through the entire thickness. Each transverse slice now contains at most $sm_*$ spins, so the cut and seam bounds are $rm_*szJ$. For a short longitudinal axis the small-set bound also costs only $O(\beta Js)$ in the logarithm. The local neighborhood volume in \eqref{pinch} and in $n_*$ changes from $(2r+1)^2$ to $(2r+1)^3$, independent of $s$. Thus the argument gives
+\[
+ C_{\beta,s}=\kappa^{-1}\exp[C(1+\beta Js)^2].
+\]
+At fixed temperature even $s=O(\sqrt{\log N})$ gives only a polynomial upper bound. For a cube of side $L$, a transverse cut through a slab can meet order $L$ terms. The uniform contraction in \eqref{shrink} then loses its force.
+
+\begin{proof}[Proof of Theorem~\ref{threshold}]
+Theorem~\ref{life} excludes superpolynomial times in two dimensions. The one-dimensional case follows either by embedding a line as a narrow sheet or from \eqref{oned}.
+
+For existence use Douglas and Mghirbi \cite[Theorem~A and Sec.~2]{three}. For a sufficiently large fixed even $n$ let $\xi=1/(n+1/4)$. Write $H_L,\gamma_L$ for their Hamiltonian and Gibbs state. The interaction has finite local dimension and range, with a fixed table of translated terms, hence bounded norms and incidence. At $\beta=1$ take \eqref{bath} with $\kappa=1$ and $\mathcal R_*=-i[H_L,\cdot]$. This is their complete Davies--Metropolis contact, with the same frequency sign and onsite normalization. Specializing their register to one qubit gives constants $c,C'>0$ and, for each sufficiently large side $L$, time-independent channels such that
+\begin{equation}\label{attain}
+ \cE_L(I_2/2)=\gamma_L,\qquad
+ \sup_{0\le t\le\exp(cL^\xi)}
+ \|\Lambda_L T_t\cE_L-\id_2\|_\diamond\le C'e^{-cL^\xi}.
+\end{equation}
+The Bell pair is an admissible diamond test, hence $1-F_2(t)\le C'e^{-cL^\xi}$ throughout the interval. This supplies a thermal write, also allowed among unrestricted preparations, at every fixed margin $0<\delta<1/2$ for large $L$.
+\end{proof}
+
+The quantifier on the bath is essential. In any dimension \eqref{bath} permits adding $\lambda(\mathcal G-\id)$ for $\lambda>0$. The replacement commutes with every trace-preserving channel fixing $\gamma$. The added semigroup is $e^{-\lambda t}\id+(1-e^{-\lambda t})\mathcal G$. After replacement a qubit scores $1/4$, so even an ideal memory before that addition would score at most $1/4+3e^{-\lambda t}/4$. The example in \eqref{attain} uses the specified local contact.

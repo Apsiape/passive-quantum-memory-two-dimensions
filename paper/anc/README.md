@@ -1,0 +1,19 @@
+# Finite tests for the two-dimensional lifetime bound
+
+Run `python -I -B verify.py` in this directory. The program repeats all nine calculations in separate processes, checks the outputs and ends with `9 programs passed`. It does not modify the reference outputs. To run a single calculation, replace `verify.py` with its name in the table below. Each calculation prints one JSON object to standard output. Progress information may appear on standard error.
+
+The example outputs in `expected` use Python 3.13. The five randomized programs use NumPy 2.4.3. The other calculations use only the standard library. The two most expensive programs are `angle_test.py` and `compression_test.py`. Allow several minutes for the full set. Each randomized calculation sets its own seed. The comparison program requests one numerical library thread per process.
+
+| Program | Method and expected result |
+| --- | --- |
+| `exact.py` | Rational Pauli coefficients and inversion of the spectator marginal. The three cuts preserve the inner product 9. The successive squared norms are 90, 26, 26/3 and 26/9. The periodic geometry test covers 720 rings. |
+| `dense.py` | Dense real matrices and weighted Gram–Schmidt reproduce the same list to nine decimal places. |
+| `physical.py` | Direct partial traces, inversion, and a Taylor expansion of the Lindblad evolution. The four-slice cross term is about −0.02845103 − 0.00038442i. The phase-corrected qubit scores about 0.58178745. |
+| `spectral.py` | Mixed input and output coordinates, rational flag probabilities and the two exact decay rates give the same strip, center and qubit quantities numerically. |
+| `angle_test.py` | Singular values of the two spaces in a weighted inner product on rotated classical chains, cluster chains and cluster ladders. The example has zero violations in 107 angle cases, 26 cut steps and 27 small-set comparisons. The two angle bounds use the maximum cut norm and a product of separate cut bounds. The small-set tests compare the optimal squared-distance constant with one quarter of the field claimed_exp_2beta_b for qubits, where b is the norm of the incident sum. |
+| `angle_ratios.py` | Uses the model and angle routines of `angle_test.py` at three inverse temperatures, with 15 nonempty comparisons. The maximum ratio to the product bound is about 0.3726. |
+| `center_test.py` | Numerical commutants, inclusion of the projected second space in the center with reference, and the first inequality in (25) on 20 random operators per instance. Of 36 cases, 13 have a nonabelian algebra with nontrivial center. Residuals outside the center are below 1e-8. |
+| `entropy_test.py` | On 15 states for each of 15 models, (26) holds and the comparison in (27) uses the observed maximum frequency count and minimum Metropolis factor. Frequencies are rounded to nine decimal places. The largest absolute entry of the stationary-state residual is below 1e-8. |
+| `compression_test.py` | Block encoders and readers for 14 pairs of dimensions. The block encoder maps the maximally mixed input to the maximally mixed output. The search tests the compression step in Proposition 7.1, without simulating a bath. The largest observed value of F_K − F_k − 2/k is negative. |
+
+The JSON files are named for their respective programs. Only the rational Pauli calculation and the integer geometry and rational subcalculations are exact. The verifier checks deterministic outputs against the examples and compares the physical and spectral calculations directly. For randomized calculations it checks case counts, bounds and residuals, with selected numerical comparisons to the examples. It allows a relative center residual below 1e-8. The smaller value in Appendix A describes the saved example. Numerical eigenspaces, roundoff and search trajectories can vary with the linear algebra library. No sample, random seed or numerical threshold enters the lifetime proof.

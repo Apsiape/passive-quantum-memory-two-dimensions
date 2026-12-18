@@ -1,0 +1,82 @@
+\section{Approximating an operator off a set}\label{weighted}
+
+An operator avoids $U$ if it acts as the identity there. More precisely it belongs to $\cK_U=I_U\otimes\cB(U^c)$, where $\cB$ denotes the full operator algebra and $U^c$ includes all spectator systems, in particular the reference. For a positive definite weight $W$, possibly unnormalized, use
+\begin{align}
+ \langle X,Y\rangle_W&=\tr X^\dagger YW,\qquad
+ d_W(U,Z)=\inf_{Y\in\cK_U}\|Z-Y\|_W,\label{dist}\\
+ c_{W,x}(Z)&=\sum_\nu\|[B_{x\nu},Z]\|_W^2,\qquad
+ \cC_W(Z)=\sum_{x\in A}c_{W,x}(Z).\label{cost}
+\end{align}
+Here $\|Z\|_W^2=\langle Z,Z\rangle_W$ and $\dist_W(Z,\mathcal S)$ denotes distance in this norm to a subspace $\mathcal S$. Throughout, a material map acts as the identity on the reference unless specified otherwise. The best approximant is an orthogonal projection in the indicated Hilbert space of operators. Such a projection can take a Hermitian input to a non-Hermitian operator. Only certain special projections below will be used as channels.
+
+We recall three comparisons behind the separator argument \cite[Sec.~7, especially Lemmas~7.2--7.3]{separator}. Their order will matter when many strips are present.
+
+\subsection{Discarding exterior terms and cutting interactions}
+
+Write $H=H_U+H_o$, with $H_U$ the sum of terms meeting $U$. Ignore a common normalizing scalar, which multiplies every squared cost by the same amount. Right multiplication by $R_o=e^{-\beta H_o/2}$ is an isometry from weight $e^{-\beta H}$ to weight $e^{-\beta H_U}$, since
+\[
+ \tr (ZR_o)^\dagger ZR_o e^{-\beta H_U}
+ =\tr Z^\dagger Z R_o e^{-\beta H_U}R_o
+ =\tr Z^\dagger Z e^{-\beta H}.
+\]
+Both $R_o$ and its inverse act off $U$. Thus the isometry maps $\cK_V$ onto itself for every $V\subseteq U$ and carries $[B_{x\nu},Z]$ to $[B_{x\nu},ZR_o]$ for $x\in U$. Terms of $H_o$ may share sites with $H_U$ along the outside of $U$. This operation leaves the full operator space available on those sites.
+
+For a different operation, delete a sum $G$ of terms with $\|G\|\le b$ and set
+\begin{equation}\label{cut}
+ W=e^{-\beta H},\qquad F=e^{-\beta b}e^{\beta G},\qquad
+ W_0=e^{-\beta b}e^{-\beta(H-G)}=FW .
+\end{equation}
+By commutation, $[F,W]=0$ and $e^{-2\beta b}I\le F\le I$. In particular
+\begin{equation}\label{ordering}
+ e^{-2\beta b}W\le W_0\le W,\qquad
+ \langle V,DF\rangle_W=\langle V,D\rangle_{W_0}.
+\end{equation}
+The squared distance to any fixed subspace in $W$ is at most $e^{2\beta b}$ times that in $W_0$, by taking infima. Each squared commutator in $W_0$ is bounded by its value in $W$. This transfers a comparison in the cut system back to the original one at cost $e^{2\beta b}$. An independent spectator weight can be tensored into both expressions.
+
+\subsection{Products and the cost of a small set}
+
+If $W$ factors across blocks and $U_j$ lie in distinct blocks, the orthogonal projections $P_j$ onto $\cK_{U_j}$ act on separate factors of the operator Hilbert space. Their product projects onto the intersection. Since $I-\prod_j P_j\le\sum_j(I-P_j)$ on simultaneous eigenspaces,
+\begin{equation}\label{product}
+ d_W\Big(\bigcup_j U_j,Z\Big)^2\le\sum_j d_W(U_j,Z)^2 .
+\end{equation}
+The operator $Z$ can be entangled across the blocks.
+
+\begin{lem}[Small sets]\label{small}
+Let $W$ be a positive multiple of $e^{-\beta H}$ with the commutation, norm and incidence bounds in \eqref{model}, optionally tensored with an independent positive definite spectator weight. If $U$ has $m$ material sites, then
+\begin{equation}\label{smallset}
+ d_W(U,Z)^2\le e^{2\beta zJm}\sum_{x\in U}\frac{c_{W,x}(Z)}{2d_x}
+ \le e^{2\beta zJm}\sum_{x\in U}c_{W,x}(Z).
+\end{equation}
+\end{lem}
+\begin{proof}
+Delete every term incident to $U$ using $b=zJm$. Now $W_0=I_U\otimes W'$ and the map
+\[
+ P_x Z=\frac{I_x}{d_x}\otimes\tr_x Z
+\]
+is the $W_0$-orthogonal projection onto $\cK_{\{x\}}$ for $x\in U$. To evaluate its error, restore the identity direction, whose commutator vanishes. Completeness of the Hermitian basis gives
+\[
+ \sum_\nu B_{x\nu} Z B_{x\nu}=I_x\otimes\tr_x Z,\qquad
+ \sum_\nu B_{x\nu}^2=d_x I .
+\]
+Indeed these sums are unchanged by an orthonormal change of matrix basis when the last factor is written with its adjoint, so one can use matrix units. In the cut weight the commutator with each $B_{x\nu}$ is self-adjoint as a map of the operator Hilbert space. Expanding the double commutator gives
+\[
+ \sum_\nu[B_{x\nu},[B_{x\nu},Z]]=2d_x(Z-P_x Z),\qquad
+ c_{W_0,x}(Z)=2d_x\|Z-P_xZ\|_{W_0}^2 .
+\]
+For several sites the maps $P_x$ commute and $\prod_{x\in U}P_x$ replaces the whole $U$ factor by its normalized partial trace times $I_U$. The product estimate therefore gives
+\[
+ d_{W_0}(U,Z)^2
+ =\Big\|Z-\prod_{x\in U}P_xZ\Big\|_{W_0}^2
+ \le \sum_{x\in U}\frac{c_{W_0,x}(Z)}{2d_x}.
+\]
+Use \eqref{ordering} once for the whole set. In fact $zJm$ can be replaced by $\|H_U\|$. A padded site contributes zero.
+\end{proof}
+
+\subsection{What bisection alone gives}\label{bisect}
+
+View a thickened strip as an open chain of $n$ transverse slices of at most $m_*$ sites each. Mark any sites as \emph{tested}, meaning that only their commutators enter the right side of the desired bound. In particular the untested sites need not be an independent spectator. Suppose the sum of norms of terms crossing any cut between slices is at most $b_*$. Divide the chain in half, delete the crossing terms and use \eqref{product}. In each child the opposite factor is now an independent spectator. Let $A(n)$ be the least uniform coefficient of $\sum_{x\in U} c_{W,x}(Z)$ bounding $d_W(U,Z)^2$ for the tested set $U$ on chains of at most $n$ slices with these bounds. Then
+\[
+ A(n)\le e^{2\beta b_*} A(\lceil n/2\rceil)\quad(n>1),\qquad
+ A(1)\le e^{2\beta zJm_*}.
+\]
+The two children charge disjoint sites. The cost is paid once per depth, giving a polynomial in $n$ at fixed temperature. Even this estimate would exclude superpolynomial storage on square tori by the argument below. To get a bound independent of length, we replace a sharp division into halves by overlapping intervals.

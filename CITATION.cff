@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite the paper.
+type: software
+title: "No superpolynomial passive quantum memory from commuting Hamiltonians in two dimensions"
+version: "1.0.1"
+doi: "10.5281/zenodo.25181821"
+date-released: '2026-12-14'
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25181821"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25182642"
+    description: "Version 1.0.1"
+authors: [{"family-names": "Douglas", "given-names": "Seth", "orcid": "https://orcid.org/0009-0007-4708-3252"}, {"family-names": "Mghirbi", "given-names": "Nidhal", "orcid": "https://orcid.org/0009-0005-6534-1118"}]
+keywords: ["passive quantum memory", "self-correcting quantum memory", "commuting Hamiltonians", "Davies generators", "Gibbs states", "two dimensions", "no-go theorems"]

@@ -1,0 +1,103 @@
+\section{How long can a sheet retain a qubit?}\label{intro}
+
+At low temperature the sign of the magnetization of a two-dimensional Ising ferromagnet can record a bit even as individual spins flip \cite[Sec.~V]{brown}. Imagine using a sheet of spins to store one member of an entangled pair. Measuring that spin in a fixed basis and storing only the outcome leaves the sheet and its distant partner separable. Could another choice of interactions protect the entanglement too?
+
+For planar codes defined by commuting constraints, Bravyi, Poulin and Terhal \cite[Eq.~(3)]{bpt} bound code distance in terms of size and encoded dimension. Storage time is a separate question. Kastoryano and Brand\~ao \cite[Sec.~IX, question~3]{kb} proposed studying the thermal instability of topological memories through relaxation of the whole system. Brown, Loss, Pachos, Self and Wootton \cite[Sec.~IV, p.~24]{brown} concluded that \textquotedblleft there may still exist commuting two-dimensional models that are suitable as quantum memories.\textquotedblright\ We bound the lifetime of every encoded qubit even when magnetization relaxes slowly.
+
+\subsection{What the writer and reader can do}
+
+Let $A$ be the material, with $N$ sites of dimension $d_x\le d_0$ on a square lattice. The axes may be open or periodic. We use the maximum metric with periodic distances where appropriate. Padding with one-dimensional sites allows arbitrary finite subsets, with $N$ counting only the original sites. For Hermitian terms supported on $S_a$ assume
+\begin{equation}\label{model}
+ H=\sum_a h_a,\qquad [h_a,h_b]=0,\qquad
+ \operatorname{diam} S_a\le r,\quad \|h_a\|\le J,\quad
+ \#\{a:x\in S_a\}\le z.
+\end{equation}
+Here $\|\cdot\|$ denotes operator norm. The integer $r\ge1$ and the other local bounds are fixed. Drop scalar offsets. The terms may depend on position and size, may be frustrated and need have no Pauli structure. We impose no ground-space or topological order condition.
+
+Write $\gamma=e^{-\beta H}/\tr e^{-\beta H}$ for inverse temperature $0\le\beta<\infty$. At each site choose a Hermitian matrix basis $B_{x\nu}$ orthonormal for $\tr B^\dagger B'$ on that site. The normalized identity direction may be omitted. For spectral projections $\Pi_E$ of $H$ set
+\[
+ B_\omega=\sum_{E'-E=\omega}\Pi_E B\Pi_{E'},\qquad
+ b(\omega)=\min(1,e^{\beta\omega}),\qquad
+ \Db_L(\sigma)=L\sigma L^\dagger-\tfrac12\{L^\dagger L,\sigma\}.
+\]
+A positive frequency releases energy. We require a complete local component of Davies form \cite{davies}. Specifically, the semigroup $T_t$ on states has generator
+\begin{equation}\label{bath}
+ \mathcal L_*=\kappa\sum_{x,\nu,\omega} b(\omega)\Db_{B_{x\nu,\omega}}+\mathcal R_*,
+ \qquad \kappa>0,\quad \mathcal R_*(\gamma)=0 .
+\end{equation}
+The size-independent floor is $\kappa$ times the Metropolis factor $b(\omega)$ in each direction, including $\kappa$ at zero frequency. The remainder is any quantum Markov generator fixing $\gamma$, possibly nonlocal. The sum fixes $\gamma$ by $B_{-\omega}=B_\omega^\dagger$, $\gamma B_\omega=e^{\beta\omega}B_\omega\gamma$ and $b(-\omega)=e^{-\beta\omega}b(\omega)$.
+
+Take the normalized Bell vector $|\Phi_K\rangle=K^{-1/2}\sum_{j=1}^K|j\rangle|j\rangle$ and let $\Phi_K$ be its projector. A channel $\cE$ writes one half into $A$. The other half $R$ stays inaccessible. A channel $\Lambda$ returns a $K$-level register from $A$ alone at time $t$. Thus
+\begin{equation}\label{experiment}
+ \rho_0=(\cE\otimes\id)(\Phi_K),\quad
+ \rho_t=(T_t\otimes\id)(\rho_0),\quad
+ F_K(t)=\tr\!\left[\Phi_K(\Lambda\otimes\id)(\rho_t)\right].
+\end{equation}
+Both channels may be chosen for that time. They are completely positive and trace preserving. No intervention or external record connects the two operations. Fidelity here is the projector expectation. A \emph{thermal write} means $\rho_{A,0}=\cE(I_K/K)=\gamma$. The joint state can still be entangled. For instance, for a single spin with $H=0$ the identity write is thermal and preserves the Bell pair exactly at time zero.
+
+\subsection{Main results}\label{results}
+
+Put $\tau=\gamma\otimes I_R/K$ and $D_u=\D{\rho_u}{\tau}$, where $D$ is quantum relative entropy with natural logarithms. Write $s_+=\max(s,0)$. In the upper bounds we can use
+\begin{equation}\label{constant}
+ C_\beta=\kappa^{-1}\exp\!\big[C(1+\beta J)^2\big],\qquad C=C(d_0,r,z).
+\end{equation}
+The constant $C$ need not be sharp. The bound can grow rapidly at low temperature.
+
+A separable output has Bell fidelity at most $1/K$. Each unit product vector has squared overlap at most $1/K$ by Cauchy--Schwarz, and a mixture obeys the same inequality.
+
+\begin{mainthm}[Lifetime in two dimensions]\label{life}
+Under \eqref{model}--\eqref{bath}, all writers and readers obey, for $t\ge0$,
+\begin{equation}\label{budget}
+ t\big(F_K(t)-1/K\big)_+^2\le C_\beta(D_0-D_t)
+ \le C_\beta\big[\D{\rho_{A,0}}{\gamma}+2\log K\big].
+\end{equation}
+In particular, if $F_2(t)\ge 1/2+\delta$ with $\delta>0$, then
+\begin{equation}\label{qubit}
+ t\le \frac{C_\beta}{\delta^2}
+ \begin{cases}
+  2\log 2 & \text{for a thermal write},\\
+  N(3\log d_0+2\beta zJ)& \text{for any preparation}.
+ \end{cases}
+\end{equation}
+\end{mainthm}
+
+The bound applies at any successful read time, regardless of earlier performance. Even a generator added to correct errors is subject to the bound if it fixes $\gamma$. Equation~\eqref{budget} also gives bounded time at fixed $K$ and Bell excess for any write of bounded relative entropy cost.
+
+Compare the evolution to one that measures the material once in an orthonormal basis and forgets the outcome. A channel is entanglement breaking if its action on one part of any joint state gives a separable output.
+
+\begin{mainthm}[A fixed measurement]\label{classical}
+Under \eqref{model}--\eqref{bath} there exists a rank-one dephasing $\Delta$ on $A$ fixing $\gamma$, chosen from the geometry and the terms $h_a$ alone. For $t>0$ the channel $M_t$ below is entanglement breaking and, for every initial state $\rho_0$ on $A$ and a reference of dimension $K$, with $\rho_u=(T_u\otimes\id)(\rho_0)$,
+\begin{equation}\label{comparison}
+ M_t=\frac1t\int_0^t T_{t-u}\Delta T_u\,du,\qquad
+ \big\|((T_t-M_t)\otimes\id)(\rho_0)\big\|_1^2
+ \le \frac{C_\beta}{t}(D_0-D_t).
+\end{equation}
+For the full channel and for any thermal write $\cE$ of a $q$-level register, respectively,
+\[
+ \|T_t-M_t\|_\diamond\le\sqrt{C_\beta N(3\log d_0+2\beta zJ)/t},\quad
+ \|(T_t-M_t)\cE\|_\diamond\le\sqrt{2C_\beta\log q/t}.
+\]
+\end{mainthm}
+
+We use Schatten norms with unnormalized trace and the diamond norm (completely bounded trace norm). Only the comparison inserts a measurement, at a uniformly random time in $[0,t]$. The time of exact entanglement breaking remains undetermined.
+
+For the dimension question take cubic tori of side $L$ with fixed local bounds. We ask for existence at some fixed positive temperature and some fixed $\kappa>0$. Superpolynomial storage requires times growing faster than every power of $L$ at a fixed positive Bell excess. Since $N=L^d$ in dimension $d$, one can use powers of $N$ equivalently.
+
+\begin{mainthm}[Lowest dimension]\label{threshold}
+For commuting interactions, three is the least spatial dimension in which some bath of the form \eqref{bath} permits superpolynomial passive qubit storage. This holds for thermal writes and for unrestricted preparation. In three dimensions one fixed translation-invariant interaction at $\beta=1$ attains stretched-exponential times on every sufficiently large cubic torus with the complete Davies--Metropolis bath.
+\end{mainthm}
+
+The example is due to Douglas and Mghirbi \cite[Theorem~A]{three}. Additional Gibbs-preserving dynamics can destroy its protection (Section~\ref{dimension}).
+
+\input{geometry-figure}
+
+\subsection{Why two descriptions give a classical record}
+
+Consider an observable whose commutators with local changes are small in a norm weighted by the Gibbs state. We approximate it in this norm by an operator on the green strips of Figure~\ref{picture}, then independently by one on the orange strips. The two replacements act on disjoint spins. They can nevertheless be correlated, just as two distant spins in a cold magnet can agree on the sign of the magnetization. Demanding that the observable be nearly scalar would lose precisely this possibility.
+
+We make both descriptions commute with every energy term by projecting onto its spectral blocks. This costs only one interaction range of extra support. Projecting the second description onto the algebra of the first then gives an element of its center. Indeed, conjugation by any material unitary in the first algebra fixes the second description, and the weighted projection respects these symmetries. The center is abelian. The \emph{same} material basis thus works for all operators of small cost, with arbitrary matrix entries on the reference.
+
+The difficulty in obtaining either description lies at the boundary of a strip we want to remove. Interactions cross that boundary along its full length. The neighboring spins can carry a quantum state shared by both sides of every subdivision of the strip. We bound the effect of a transverse cut by projecting in a modified Gibbs weight and returning the residual to the original weight by right multiplication. Each step preserves one cross term and reduces a squared norm by a fixed fraction. Iteration proves the estimate using only commutators on the strip. If the reader can beat the separable limit at time $t$, the joint relative entropy must decrease at a minimum rate throughout $[0,t]$.
+
+\paragraph{Reading guide.}
+Section~\ref{prior} compares the lifetime question to barrier, preparation and mixing results. For the static argument, Sections~\ref{weighted} and~\ref{strip} give the strip estimate, and Section~\ref{center} constructs the common basis. For the operational argument one can start with \eqref{static} and read Section~\ref{entropy}. Section~\ref{consequences} treats larger registers, chains, films and the dimension threshold. Appendix~\ref{checks} describes finite tests of the identities.

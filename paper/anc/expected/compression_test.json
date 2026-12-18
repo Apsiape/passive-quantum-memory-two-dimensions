@@ -1,0 +1,104 @@
+{
+ "rows": [
+  {
+   "k": 2,
+   "K": 4,
+   "tp_err": 2.220446049250313e-16,
+   "enc_maps_mixed_to_mixed_err": 5.551115123125783e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.9999999999999998
+  },
+  {
+   "k": 2,
+   "K": 5,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 8.326672684688674e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.8499999999999999
+  },
+  {
+   "k": 2,
+   "K": 6,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 0.0,
+   "max_FK_minus_Fk_minus_2_over_k": -0.9999999999999987
+  },
+  {
+   "k": 2,
+   "K": 7,
+   "tp_err": 2.220446049250313e-16,
+   "enc_maps_mixed_to_mixed_err": 8.326672684688674e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.892857142857143
+  },
+  {
+   "k": 2,
+   "K": 8,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 0.0,
+   "max_FK_minus_Fk_minus_2_over_k": -1.0
+  },
+  {
+   "k": 2,
+   "K": 9,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 6.938893903907228e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.9166666666666663
+  },
+  {
+   "k": 2,
+   "K": 10,
+   "tp_err": 1.1102230246251565e-16,
+   "enc_maps_mixed_to_mixed_err": 1.3877787807814457e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.9999999999999996
+  },
+  {
+   "k": 3,
+   "K": 9,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 1.3877787807814457e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.6666666666666669
+  },
+  {
+   "k": 3,
+   "K": 10,
+   "tp_err": 2.220446049250313e-16,
+   "enc_maps_mixed_to_mixed_err": 2.7755575615628914e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.5777777777777782
+  },
+  {
+   "k": 3,
+   "K": 11,
+   "tp_err": 2.220446049250313e-16,
+   "enc_maps_mixed_to_mixed_err": 4.163336342344337e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.5050505050505056
+  },
+  {
+   "k": 3,
+   "K": 12,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 0.0,
+   "max_FK_minus_Fk_minus_2_over_k": -0.6666666666666666
+  },
+  {
+   "k": 3,
+   "K": 13,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 5.551115123125783e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.598290598290599
+  },
+  {
+   "k": 3,
+   "K": 14,
+   "tp_err": 0.0,
+   "enc_maps_mixed_to_mixed_err": 2.7755575615628914e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.5396825396825401
+  },
+  {
+   "k": 3,
+   "K": 15,
+   "tp_err": 1.1102230246251565e-16,
+   "enc_maps_mixed_to_mixed_err": 1.3877787807814457e-17,
+   "max_FK_minus_Fk_minus_2_over_k": -0.6666666666666671
+  }
+ ],
+ "worst": -0.5050505050505056,
+ "claim_holds": true
+}

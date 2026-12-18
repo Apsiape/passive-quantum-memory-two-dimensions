@@ -1,0 +1,37 @@
+\section{Reproducing the finite calculations}\label{checks}
+
+From the ancillary directory of the \hyperref[archive]{archive} run \texttt{python -I -B verify.py}. It compares outputs and checks selected tolerances, ending with \texttt{9 programs passed}. Substitute a name below for \texttt{verify.py} for individual JSON output. The runs used Python 3.13 and, for the last five programs, NumPy 2.4.3.
+
+\paragraph{A strip with one untested spin.}
+\texttt{exact.py} uses rational Pauli coefficients and \texttt{dense.py} uses floating-point weighted Gram--Schmidt. On slices $a,(b,s),c,d$ leave $s$ untested. For Pauli $X,Z$ set $J_0=XZ$, $U=(2I+J_{0,b}X_s)/\sqrt5$, $B=UZ_bU^\dagger$ and $S=UZ_sU^\dagger$. Use normalized trace and the weight
+\[
+ (2I+Z_aB)(2I+BZ_c)(2I+Z_cZ_d)(3I+S)(2I+B).
+\]
+Center $Z_a(I+J_{0,s})$ and $Z_d(I+J_{0,s})$ by subtracting their projections onto the spectator algebra. Across three cuts the inner product stays at $9$. The moving squared norms are $90,26,26/3,26/9$ and the subtracted costs in \eqref{shrink} are $48,13,13/3$. For the Hermitian input $X_b$ the centered residual differs from its adjoint by squared norm $4/3$. Both programs check core dilations on 720 rings.
+
+\paragraph{A boundary in every slice.}
+\texttt{physical.py} uses partial traces and \texttt{spectral.py} uses mixed energy and physical coordinates. Both calculations are numerical. Three or four slices each carry a tested and an untested spin, with interactions along both rows. The four-slice cross term is approximately $-0.02845103-0.00038442i$. A separate center calculation keeps two different diagonal values, $5/3$ and $20/11$. 
+For the qubit calculation take $H=\operatorname{diag}(0,\log3)$, $\beta=\kappa=1$ and $\mathcal R_*=0$. In material--reference order start from
+\[
+ \rho_0=\begin{pmatrix}
+ .47&0&0&.24+.18i\\
+ 0&.28&.06i&0\\
+ 0&-.06i&.03&0\\
+ .24-.18i&0&0&.22
+ \end{pmatrix}.
+\]
+The two programs use a degree-23 Taylor polynomial and the decay rates $4/3,5/3$, respectively. At $t=0.11$ they give production $1.10714944$, lower bound $1.00795593$ in \eqref{paired} and Bell score $0.58178745$ after phase correction.
+
+\paragraph{Randomized matrix tests.}
+The following values refer to the saved examples with fixed seeds. Numerical tolerances are in \texttt{verify.py}.
+\begin{itemize}[itemsep=1pt]
+\item \texttt{angle\_test.py} computes the largest singular value left after the common space in \eqref{ranges} is removed. In 107 cases the largest ratio to \eqref{angle} with the maximum cut norm is below $0.952$. It tests 26 steps of \eqref{move} and 27 qubit comparisons in \eqref{smallset} with $\|H_U\|$ in place of $zJm$. In 15 cases \texttt{angle\_ratios.py} gives ratios below $0.373$ to the product bound of Section~\ref{transport}.
+\item \texttt{center\_test.py} tests $Q\cD_1\subseteq\cB_{\rm c}$ on a basis and the first inequality of \eqref{centerineq} on 20 random operators per instance. In 13 of 36 instances $\cA_0$ is nonabelian with nontrivial center. The largest relative residual outside $\cB_{\rm c}$ is below $2\cdot10^{-14}$.
+\item \texttt{entropy\_test.py} tests \eqref{paired} on 225 joint states and uses the observed maximum frequency count and minimum rate factor in \eqref{merge}. Production exceeds $1.19$ times the right side of \eqref{paired}.
+\item \texttt{compression\_test.py} tests the block reduction for $k=2,3$ and $k^2\le K\le k^2+6$. Both channels preserve trace and the encoder sends $I_k/k$ to $I_K/K$ to numerical precision. The search gives $F_K-F_k-2/k<0$ in every trial.
+\end{itemize}
+The examples test finite identities and inequalities. Uniformity in system size follows from the proofs.
+
+\clearpage
+\section{The imported existence result}\label{import}
+The only imported storage theorem needed for Theorem~\ref{threshold} is Douglas and Mghirbi, version 3.0.0, Theorem~A \cite{three}, at \href{https://doi.org/10.5281/zenodo.25179552}{doi:10.5281/zenodo.25179552}. Equation~\eqref{attain} states the specialization used here. The commensurate-period argument in version 2.0.0 \cite[Sec.~11.4]{control} concerns a sequence of sides. The assertion for every sufficiently large side uses the former theorem. The planar obstruction and the derivation of the entropy estimates above are self-contained.

@@ -1,0 +1,75 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={No superpolynomial passive quantum memory from commuting Hamiltonians in two dimensions},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cen}{\mathrm{Z}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\pin}{\mathsf P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\D}[2]{D(#1\Vert #2)}
+\newcommand{\Db}{\mathfrak D}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}No superpolynomial passive quantum memory\\from commuting Hamiltonians in two dimensions\\[.3em]\small A size-independent upper bound for thermal writes under complete local Davies noise}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a sheet of spins protect a qubit against heat as a magnet protects a classical bit? A classical record can survive spin flips, but a quantum memory must also preserve entanglement. We rule out superpolynomial storage times for commuting spin Hamiltonians on the square lattice with bounded site dimension, interaction range, term strength and number of terms per site. We assume a fixed positive temperature and a complete local Davies bath with a uniform positive rate floor, including at zero frequency. Allow any encoding of half a Bell pair and any final recovery. If the recovered Bell fidelity beats the separable limit of one half by a fixed margin, storage time is at most linear in the number of sites. If the write leaves the sheet's marginal exactly in its Gibbs state, the bound is independent of size. Both bounds allow any additional Gibbs-preserving Markov generator. We compare the evolution with one that measures the sheet in a fixed basis at a uniformly random time. The noncommuting case remains open. For commuting interactions, three is the minimum dimension for superpolynomial storage. One example achieves it with a thermal write at a tuned temperature under a specified Davies-Metropolis bath.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par\phantomsection\label{archive}Archive and programs: \href{https://doi.org/10.5281/zenodo.25181821}{doi:10.5281/zenodo.25181821}. Theorems~A--C were first deposited there on 13~December~2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad passive quantum memory, commuting Hamiltonians, Davies generators, Gibbs states\par
+\noindent\textit{2020 MSC}\quad 81P45, 81P50, 82B10, 82C10\par}
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.26em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{literature}
+\input{weighted}
+\input{strip}
+\input{center}
+\input{entropy}
+\input{consequences}
+\input{discussion}
+\appendix
+{\small\input{checks}}
+\input{references}
+\end{document}
